@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #ffe0f0 0, #ffeaf5 40%, #ffeef7 70%, #ffe5f1 100%);
+  color: #ff4b8b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.page {
+  text-align: center;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+
+.heading {
+  margin-bottom: 3rem;
+}
+
+.heading .line-1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ff3d7d;
+}
+
+.heading .line-2 {
+  margin-top: 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff3d7d, #b144ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.heading .line-3 {
+  margin-top: 0.5rem;
+  font-size: 1.6rem;
+  color: #ff7fa9;
+}
+
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.envelope {
+  position: relative;
+  width: 340px;
+  height: 220px;
+  cursor: pointer;
+  filter: drop-shadow(0 18px 40px rgba(255, 0, 112, 0.25));
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 40px 0 0 0;
+  margin: auto;
+  width: 100%;
+  height: 180px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffe4fb, #ffd9f3);
+}
+
+.envelope-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(145deg, #ffeafc, #ffd7f1);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.6s ease-in-out;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #ffb3d5, #ff1a73);
+  box-shadow: 0 10px 30px rgba(255, 26, 115, 0.55);
+}
+
+.envelope.open .envelope-top {
+  transform: translateX(-50%) rotateX(180deg);
+}
+
+.hint {
+  font-size: 1rem;
+  color: #ff4b8b;
+  margin-top: 1rem;
+}
+
+.background-hearts::before,
+.background-hearts::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 10% 20%, rgba(255, 145, 196, 0.2) 0, transparent 60%),
+    radial-gradient(circle at 80% 10%, rgba(255, 179, 217, 0.35) 0, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(255, 179, 217, 0.35) 0, transparent 60%),
+    radial-gradient(circle at 90% 70%, rgba(255, 145, 196, 0.3) 0, transparent 55%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.floating-icon {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, #ffe1f4, #ff7fb4);
+  box-shadow: 0 12px 30px rgba(255, 0, 112, 0.35);
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-icon:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(255, 0, 112, 0.45);
+}
+
+.music-toggle {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff69b4, #ff99cc);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  opacity: 0.6;
+}
+
+.music-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(255, 105, 180, 0.7);
+}
+
+.mic-icon {
+  font-size: 1.8rem;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .heading .line-1 {
+    font-size: 1.8rem;
+  }
+
+  .heading .line-2 {
+    font-size: 1.6rem;
+  }
+
+  .heading .line-3 {
+    font-size: 1.3rem;
+  }
+
+  .envelope {
+    width: 280px;
+    height: 190px;
+  }
+
+  .music-toggle {
+    width: 50px;
+    height: 50px;
+    bottom: 1.5rem;
+    left: 1.5rem;
+  }
+
+  .mic-icon {
+    font-size: 1.5rem;
+  }
+}

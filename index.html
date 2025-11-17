@@ -1,23 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Cutest Best Friend</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <link rel="stylesheet" href="style.css">
-    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💌</title>
+  <link rel="stylesheet" href="envelope.css" />
 </head>
 <body>
-    <div class="cursor"></div>
-    <div class="container">
-        <h1>The Cutest Best Friend..🤭💗</h1>
-        <div class="greeting"></div>
-        <button class="cta-button">Click to Enter Our World 💕</button>
-    </div>
+  <div class="background-hearts"></div>
 
-    <script src="script.js">
-        
-    </script>
+  <main class="page">
+    <header class="heading">
+      <p class="line-1">Hey, Shambhavi,</p>
+      <p class="line-2">this is for you</p>
+      <p class="line-3">... please open it 🤍</p>
+    </header>
+
+    <section class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-top"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-heart"></div>
+      </div>
+      <p class="hint">Click the envelope to open</p>
+    </section>
+  </main>
+
+  <button class="floating-icon" aria-label="Open your surprise">
+    💌
+  </button>
+
+  <script src="music-player.js"></script>
+  <script>
+    const envelope = document.getElementById("envelope");
+    const floatingIcon = document.querySelector(".floating-icon");
+
+    function openLetter() {
+      // play open animation
+      envelope.classList.add("open");
+
+      // after animation, go to the main page
+      setTimeout(() => {
+        window.location.href = "main.html";
+      }, 700);
+    }
+
+    envelope.addEventListener("click", openLetter);
+    floatingIcon.addEventListener("click", openLetter);
+  </script>
 </body>
 </html>

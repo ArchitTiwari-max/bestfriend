@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffe4e1 50%, #ffd1dc 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 182, 193, 0.4);
+            animation: floatUp 8s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #e91e63;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .message {
+            font-size: 1.4rem;
+            color: #c2185b;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hold-button {
+            background: linear-gradient(135deg, #e91e63, #f48fb1);
+            border: none;
+            border-radius: 50px;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.3rem;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hold-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.4);
+        }
+
+        .hold-button:active {
+            transform: translateY(0);
+        }
+
+        /* Circular progress indicator */
+        .progress-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            height: 110%;
+            pointer-events: none;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.1s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .button-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .pulsing {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff69b4, #ff99cc);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0.6;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.7);
+        }
+
+        .mic-icon {
+            font-size: 1.8rem;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .message {
+                font-size: 1.15rem;
+            }
+
+            .card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .hold-button {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+
+            .mic-icon {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="card">
+        <h1>A Message for You 🌟</h1>
+        <p class="message">
+            Hold the button for 3 seconds to believe in our friendship 💝
+        </p>
+        <div class="button-container">
+            <button class="hold-button" id="holdButton">
+                <svg class="progress-ring" width="100%" height="100%">
+                    <circle
+                        class="progress-ring-circle"
+                        stroke="white"
+                        stroke-width="4"
+                        fill="transparent"
+                        r="45%"
+                        cx="50%"
+                        cy="50%"
+                    />
+                </svg>
+                <span class="button-text">Believe 🌟</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="music-player.js"></script>
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('floatingHearts');
+        const heartEmojis = ['💕', '💖', '💗', '💓', '💝'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 500);
+        for (let i = 0; i < 10; i++) createHeart();
+
+        // Hold button logic
+        const holdButton = document.getElementById('holdButton');
+        const circle = document.querySelector('.progress-ring-circle');
+        const radius = circle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
+
+        let holdTimer = null;
+        let progress = 0;
+        const holdDuration = 3000; // 3 seconds
+
+        function setProgress(percent) {
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function startHolding() {
+            const startTime = Date.now();
+            
+            holdTimer = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                progress = (elapsed / holdDuration) * 100;
+                
+                setProgress(progress);
+                
+                if (progress >= 100) {
+                    clearInterval(holdTimer);
+                    holdButton.classList.add('pulsing');
+                    setTimeout(() => {
+                        window.location.href = 'final.html';
+                    }, 500);
+                }
+            }, 10);
+        }
+
+        function stopHolding() {
+            if (holdTimer) {
+                clearInterval(holdTimer);
+                holdTimer = null;
+            }
+            
+            // Reset progress with animation
+            setProgress(0);
+            progress = 0;
+        }
+
+        // Mouse events
+        holdButton.addEventListener('mousedown', startHolding);
+        holdButton.addEventListener('mouseup', stopHolding);
+        holdButton.addEventListener('mouseleave', stopHolding);
+
+        // Touch events for mobile
+        holdButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startHolding();
+        });
+        holdButton.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            stopHolding();
+        });
+        holdButton.addEventListener('touchcancel', stopHolding);
+    </script>
+</body>
+</html>

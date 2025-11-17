@@ -137,7 +137,7 @@
             margin: 0 auto;
             padding: 2rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
             z-index: 3;
             position: relative;
@@ -290,18 +290,91 @@
             border-radius: 6px;
         }
 
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff69b4, #ff99cc);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0.6;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.7);
+        }
+
+        .mic-icon {
+            font-size: 1.8rem;
+            pointer-events: none;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
+            body {
+                font-size: 90%;
+            }
+
+            .welcome {
+                padding: 3rem 1.5rem 2rem;
+            }
+
             .welcome h1 {
-                font-size: 3rem;
+                font-size: 2.6rem;
+            }
+
+            .welcome p {
+                font-size: 1.05rem;
+                padding: 0 0.5rem;
             }
 
             .memory-container {
                 grid-template-columns: 1fr;
+                padding: 1.5rem 1.25rem;
+                gap: 1.5rem;
+            }
+
+            .memory-img {
+                height: 220px;
+            }
+
+            .final-message {
+                padding: 3rem 1.5rem 2.5rem;
             }
 
             .final-message h2 {
-                font-size: 2.5rem;
+                font-size: 2.3rem;
+            }
+
+            .final-message p {
+                font-size: 1.05rem;
+            }
+
+            .goodbye-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+
+            .mic-icon {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -318,38 +391,42 @@
     </div>
 
     <section class="welcome">
-        <h1>Our Beautiful Journey Together</h1>
-        <p>Every moment spent with you has been magical. Let's cherish these precious memories forever...</p>
+        <h1>Your Beautiful Journey</h1>
+        <p>You carries yourself with such grace that even candid moments look stunning.</p>
     </section>
 
     <div class="memory-container">
         <div class="memory-card">
             <img src="./d1.jpg" alt="First Date" class="memory-img">
-            <div class="memory-date">December 15, 2023</div>
-            <div class="memory-caption">Our first candlelight dinner. Your smile lit up the entire room! ✨</div>
+            <div class="memory-caption">You looks absolutely adorable here, with such soft features and a naturally sweet smile. Your eyes shine with innocence and confidence. ✨</div>
         </div>
         <div class="memory-card">
             <img src="./d2.jpg" alt="Beach Day" class="memory-img">
-            <div class="memory-date">January 1, 2024</div>
-            <div class="memory-caption">Watching the sunrise together on New Year's Day. Pure magic! 🌅</div>
+            <div class="memory-caption">Your smile in this picture is so pure and effortless that it instantly brightens the whole frame. The glasses give you an elegant, studious charm. 🌅</div>
         </div>
         <div class="memory-card">
             <img src="./d3.jpg" alt="Movie Night" class="memory-img">
-            <div class="memory-date">January 20, 2024</div>
-            <div class="memory-caption">Our cozy movie night. You fell asleep on my shoulder! 🎬💕</div>
+            <div class="memory-caption">You looks stunning in this traditional outfit, with a calm elegance that makes you stand out effortlessly. 🎬💕</div>
         </div>
         <div class="memory-card">
             <img src="./d4.jpg" alt="Adventure Day" class="memory-img">
-            <div class="memory-date">February 14, 2024</div>
-            <div class="memory-caption">Valentine's Day adventure. Getting lost was the best part! 🗺️❤️</div>
+            <div class="memory-caption">You looks effortlessly graceful in this candid side profile, with your long hair flowing naturally and a calm expression that adds elegance to the moment. 🗺️❤️</div>
+        </div>
+        <div class="memory-card">
+            <img src="./d5.jpg" alt="Special Moment" class="memory-img">
+            <div class="memory-caption">This picture captures you in the most peaceful, angelic moment. With eyes closed and a gentle smile, you looks calm, serene, and glowing. 💫</div>
+        </div>
+        <div class="memory-card">
+            <img src="./d6.jpg" alt="Sweet Memory" class="memory-img">
+            <div class="memory-caption">You looks effortlessly elegant, with your beautiful earrings and bright smile adding a festive charm. The light mehendi and confident pose. 🌸</div>
         </div>
     </div>
 
     <section class="final-message">
-        <h2>Thank You for the Memories</h2>
-        <p>Every laugh, every tear, every moment spent together has been a precious gift. Though this chapter ends, the memories we've created will forever stay in my heart. You've made my world brighter and more beautiful than I could have ever imagined.</p>
-        <p>May your path ahead be filled with joy, love, and endless possibilities. Thank you for sharing these magical moments with me. ✨</p>
-        <a href="#" class="goodbye-btn">Until We Meet Again 💝</a>
+        <h2>Thank You for everything you done for me</h2>
+        <p>yrr, you always listen to all my talks. Whenever I feel low, I message you, and you somehow make everything feel better. You're like a magician in my life — even things that feel impossible start becoming possible because of you. You always listen to everything I say, and honestly, you're such a good person. You're one of my most favourite people, and whenever I don't understand something, I message you. And I talk to you very innocently and honestly. ✨</p>
+        <a href="believe.html" class="goodbye-btn">Click for more 💝</a>
     </section>
+    <script src="music-player.js"></script>
 </body>
 </html>

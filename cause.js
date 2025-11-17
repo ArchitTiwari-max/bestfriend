@@ -1,22 +1,22 @@
  // Reasons database
  const reasons = [
-    { 
-        text: "You always know how to make me laugh, even on my worst days! 😊", 
+   { 
+        text: "You always there for me, even on my worst days! 😊", 
         emoji: "🌟",
         gif: "gif1.gif"
     },
     { 
-        text: "jo plan hua tha , In bengali ota dee 🙈💗 ", 
+        text: "jo promise hua tha after your neet ap party doge starbucks me 🙈💗", 
         emoji: "😆",
         gif: "gif2.gif"
     },
     { 
-        text: "Kitnii Chillati hy mere upar isliyee, hehehe 💕", 
+        text: "ap se jb bhi bat krta hu na cheeze ek dam shi ho jati khrab se khrab bhi 💕", 
         emoji: "👂",
         gif: "gif1.gif"
     },
     { 
-        text: "Our inside jokes are literally the best thing ever~", 
+        text: "because you are diamond for me and ap jaisa koi nhi ho skta kbhi bhi", 
         emoji: "🚀",
         gif: "gif2.gif"
     }
@@ -76,7 +76,7 @@ function displayNewReason() {
                 duration: 0.5,
                 ease: "elastic.out",
                 onComplete: () => {
-                    shuffleButton.textContent = "Enter Our Storylane 💫";
+                    shuffleButton.textContent = "Enter Your Storyline 💫";
                     shuffleButton.classList.add('story-mode');
                     shuffleButton.addEventListener('click', () => {
                         gsap.to('body', {

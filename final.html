@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My 11:11 Wish 💫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #fce4ec 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            padding: 2rem;
+        }
+
+        /* Floating elements background */
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) translateX(20px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-60px) translateX(-20px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-30px) translateX(-40px) rotate(270deg);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #d81b60;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            color: #c2185b;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            padding: 0 1rem;
+        }
+
+        .message:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #ad1457;
+        }
+
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff69b4, #ff99cc);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0.6;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.7);
+        }
+
+        .mic-icon {
+            font-size: 1.8rem;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .message {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+
+            .mic-icon {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="card">
+        <h1>My and Our 11:11 and My Believe on You 🌸</h1>
+        <p class="message">
+            My constant 11:11 wish is that all your desires get fulfilled, and I truly believe you will achieve them. And hey, don't stress too much about this test—just stay focused and you'll definitely do it. I know there will be a place for you, I believe it will happen. Don't worry about the test marks, just keep putting in the effort. Your photo will definitely appear in the newspaper one day. And before the exam, don't take any unnecessary tension at all. 💫
+        </p>
+        <p class="message">
+            Whenever you need anything or feel low, I'm always here for you. 🥰
+        </p>
+    </div>
+
+    <script src="music-player.js"></script>
+    <script>
+        // Create floating elements
+        const elementsContainer = document.getElementById('floatingElements');
+        const floatEmojis = ['⭐', '✨', '💫', '🌟', '💖', '🌸', '🦋'];
+        
+        function createFloatItem() {
+            const item = document.createElement('div');
+            item.className = 'float-item';
+            item.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+            item.style.left = Math.random() * 100 + '%';
+            item.style.top = Math.random() * 100 + '%';
+            item.style.animationDelay = Math.random() * 5 + 's';
+            item.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            elementsContainer.appendChild(item);
+        }
+
+        // Create multiple floating items
+        for (let i = 0; i < 20; i++) {
+            createFloatItem();
+        }
+    </script>
+</body>
+</html>
